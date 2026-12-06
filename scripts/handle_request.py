@@ -30,8 +30,8 @@ HOST_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a
 GRADE = {
     "A": "A: post-quantum key exchange, no P-256 key in the chain",
     "B": "B: post-quantum key exchange, but a P-256 key in the certificate or a CA",
-    "C": "C: classical key exchange and a P-256 key in the chain",
-    "D": "D: classical key exchange, no P-256 key in the chain",
+    "C": "C: classical key exchange, no P-256 key in the chain",
+    "D": "D: classical key exchange and a P-256 key in the chain",
 }
 DRY = os.environ.get("DRY_RUN") == "1"
 
