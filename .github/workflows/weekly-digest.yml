@@ -1,0 +1,23 @@
+name: Weekly summary
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays 08:00 US Central
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the summary"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the weekly summary as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
+        run: python3 scripts/digest.py

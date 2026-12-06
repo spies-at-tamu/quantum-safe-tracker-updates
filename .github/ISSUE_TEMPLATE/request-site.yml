@@ -1,0 +1,24 @@
+name: Track a site every day
+description: Ask the Quantum-Safe Web Tracker to check a website once a day.
+title: "Track a site"
+labels: ["site-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We check the site right away, reply here with the result, and add it to the list we check once a day. Sites on this list are not counted in the tracker's headline numbers.
+  - type: input
+    id: hostname
+    attributes:
+      label: Hostname
+      description: One hostname, such as www.example.edu. No http:// and no path.
+      placeholder: www.example.edu
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional.
+    validations:
+      required: false
