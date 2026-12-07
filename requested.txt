@@ -1,3 +1,5 @@
 # Sites that people asked the Quantum-Safe Web Tracker to check every day.
 # One hostname per line. This file is updated by the site-request workflow.
 howdy.tamu.edu
+csceta.martincarlisle.com
+martincarlisle.com
